@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cybersecurity Learning Dashboard</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0f14;
+  color: #00ff9f;
+}
+header {
+  padding: 15px;
+  background: #111827;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #1f2937;
+}
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  height: calc(100vh - 60px);
+}
+.sidebar {
+  background: #0f172a;
+  padding: 15px;
+  border-right: 1px solid #1f2937;
+}
+.sidebar h3 {
+  color: #38bdf8;
+}
+.card {
+  background: #111827;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #1f2937;
+}
+.card:hover {
+  border-color: #00ff9f;
+}
+.main {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+.terminal {
+  flex: 1;
+  background: black;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-y: auto;
+  font-family: monospace;
+  border: 1px solid #1f2937;
+}
+.inputBox {
+  display: flex;
+  margin-top: 10px;
+}
+input {
+  flex: 1;
+  padding: 10px;
+  background: #111;
+  border: 1px solid #333;
+  color: #00ff9f;
+}
+button {
+  padding: 10px;
+  background: #00ff9f;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+<body><header>🛡️ Cybersecurity Learning Dashboard (Safe Mode)</header><div class="container">  <div class="sidebar">
+    <h3>Modules</h3>
+    <div class="card" onclick="loadLesson('network')">🌐 Network Basics</div>
+    <div class="card" onclick="loadLesson('passwords')">🔐 Password Security</div>
+    <div class="card" onclick="loadLesson('phishing')">🎣 Phishing Awareness</div>
+    <div class="card" onclick="loadLesson('websec')">🧱 Web Security Basics</div>
+  </div>  <div class="main">
+    <div class="terminal" id="terminal">
+Welcome to your Cybersecurity Learning Terminal 👩‍💻\nType commands like:\n- help\n- tips\n- explain network\n    </div><div class="inputBox">
+  <input id="cmd" placeholder="Type a command..." />
+  <button onclick="runCommand()">Run</button>
+</div>
+
+  </div></div><script>
+function log(msg) {
+  const term = document.getElementById('terminal');
+  term.innerHTML += "\n" + msg;
+  term.scrollTop = term.scrollHeight;
+}
+
+function runCommand() {
+  let cmd = document.getElementById('cmd').value.toLowerCase();
+  log("> " + cmd);
+
+  if(cmd === "help") {
+    log("Available commands: help, tips, explain network, explain passwords");
+  }
+  else if(cmd === "tips") {
+    log("Tip: Never reuse passwords. Always enable 2FA.");
+  }
+  else if(cmd.includes("network")) {
+    log("Network Security: Protects data as it moves between devices.");
+  }
+  else if(cmd.includes("password")) {
+    log("Password Security: Use long, unique passwords with symbols.");
+  }
+  else {
+    log("Unknown command. Type 'help' for options.");
+  }
+
+  document.getElementById('cmd').value = "";
+}
+
+function loadLesson(topic) {
+  if(topic === 'network') log("[Lesson] Networks connect computers to share data safely.");
+  if(topic === 'passwords') log("[Lesson] Strong passwords protect your accounts from attackers.");
+  if(topic === 'phishing') log("[Lesson] Phishing tricks users into giving personal info.");
+  if(topic === 'websec') log("[Lesson] Websites must be protected from attacks like XSS and SQL injection.");
+}
+</script></body>
+</html>
